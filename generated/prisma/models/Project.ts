@@ -214,7 +214,7 @@ export type ProjectWhereInput = {
   size_made?: Prisma.StringNullableFilter<"Project"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
-  pattern?: Prisma.PatternListRelationFilter
+  patterns?: Prisma.PatternListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   counters?: Prisma.CounterListRelationFilter
 }
@@ -229,7 +229,7 @@ export type ProjectOrderByWithRelationInput = {
   size_made?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  pattern?: Prisma.PatternOrderByRelationAggregateInput
+  patterns?: Prisma.PatternOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
   counters?: Prisma.CounterOrderByRelationAggregateInput
 }
@@ -247,7 +247,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   size_made?: Prisma.StringNullableFilter<"Project"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
-  pattern?: Prisma.PatternListRelationFilter
+  patterns?: Prisma.PatternListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   counters?: Prisma.CounterListRelationFilter
 }, "id">
@@ -291,7 +291,7 @@ export type ProjectCreateInput = {
   size_made?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  pattern?: Prisma.PatternCreateNestedManyWithoutProjectInput
+  patterns?: Prisma.PatternCreateNestedManyWithoutProjectsInput
   user: Prisma.UserCreateNestedOneWithoutProjectsInput
   counters?: Prisma.CounterCreateNestedManyWithoutProjectInput
 }
@@ -306,7 +306,7 @@ export type ProjectUncheckedCreateInput = {
   size_made?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  pattern?: Prisma.PatternUncheckedCreateNestedManyWithoutProjectInput
+  patterns?: Prisma.PatternUncheckedCreateNestedManyWithoutProjectsInput
   counters?: Prisma.CounterUncheckedCreateNestedManyWithoutProjectInput
 }
 
@@ -319,7 +319,7 @@ export type ProjectUpdateInput = {
   size_made?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pattern?: Prisma.PatternUpdateManyWithoutProjectNestedInput
+  patterns?: Prisma.PatternUpdateManyWithoutProjectsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutProjectsNestedInput
   counters?: Prisma.CounterUpdateManyWithoutProjectNestedInput
 }
@@ -334,7 +334,7 @@ export type ProjectUncheckedUpdateInput = {
   size_made?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pattern?: Prisma.PatternUncheckedUpdateManyWithoutProjectNestedInput
+  patterns?: Prisma.PatternUncheckedUpdateManyWithoutProjectsNestedInput
   counters?: Prisma.CounterUncheckedUpdateManyWithoutProjectNestedInput
 }
 
@@ -474,41 +474,41 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
-export type ProjectCreateNestedManyWithoutPatternInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPatternInput, Prisma.ProjectUncheckedCreateWithoutPatternInput> | Prisma.ProjectCreateWithoutPatternInput[] | Prisma.ProjectUncheckedCreateWithoutPatternInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPatternInput | Prisma.ProjectCreateOrConnectWithoutPatternInput[]
+export type ProjectCreateNestedManyWithoutPatternsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPatternsInput, Prisma.ProjectUncheckedCreateWithoutPatternsInput> | Prisma.ProjectCreateWithoutPatternsInput[] | Prisma.ProjectUncheckedCreateWithoutPatternsInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPatternsInput | Prisma.ProjectCreateOrConnectWithoutPatternsInput[]
   connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
 }
 
-export type ProjectUncheckedCreateNestedManyWithoutPatternInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPatternInput, Prisma.ProjectUncheckedCreateWithoutPatternInput> | Prisma.ProjectCreateWithoutPatternInput[] | Prisma.ProjectUncheckedCreateWithoutPatternInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPatternInput | Prisma.ProjectCreateOrConnectWithoutPatternInput[]
+export type ProjectUncheckedCreateNestedManyWithoutPatternsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPatternsInput, Prisma.ProjectUncheckedCreateWithoutPatternsInput> | Prisma.ProjectCreateWithoutPatternsInput[] | Prisma.ProjectUncheckedCreateWithoutPatternsInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPatternsInput | Prisma.ProjectCreateOrConnectWithoutPatternsInput[]
   connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
 }
 
-export type ProjectUpdateManyWithoutPatternNestedInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPatternInput, Prisma.ProjectUncheckedCreateWithoutPatternInput> | Prisma.ProjectCreateWithoutPatternInput[] | Prisma.ProjectUncheckedCreateWithoutPatternInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPatternInput | Prisma.ProjectCreateOrConnectWithoutPatternInput[]
-  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutPatternInput | Prisma.ProjectUpsertWithWhereUniqueWithoutPatternInput[]
+export type ProjectUpdateManyWithoutPatternsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPatternsInput, Prisma.ProjectUncheckedCreateWithoutPatternsInput> | Prisma.ProjectCreateWithoutPatternsInput[] | Prisma.ProjectUncheckedCreateWithoutPatternsInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPatternsInput | Prisma.ProjectCreateOrConnectWithoutPatternsInput[]
+  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutPatternsInput | Prisma.ProjectUpsertWithWhereUniqueWithoutPatternsInput[]
   set?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   disconnect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   delete?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutPatternInput | Prisma.ProjectUpdateWithWhereUniqueWithoutPatternInput[]
-  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutPatternInput | Prisma.ProjectUpdateManyWithWhereWithoutPatternInput[]
+  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutPatternsInput | Prisma.ProjectUpdateWithWhereUniqueWithoutPatternsInput[]
+  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutPatternsInput | Prisma.ProjectUpdateManyWithWhereWithoutPatternsInput[]
   deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
 }
 
-export type ProjectUncheckedUpdateManyWithoutPatternNestedInput = {
-  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPatternInput, Prisma.ProjectUncheckedCreateWithoutPatternInput> | Prisma.ProjectCreateWithoutPatternInput[] | Prisma.ProjectUncheckedCreateWithoutPatternInput[]
-  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPatternInput | Prisma.ProjectCreateOrConnectWithoutPatternInput[]
-  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutPatternInput | Prisma.ProjectUpsertWithWhereUniqueWithoutPatternInput[]
+export type ProjectUncheckedUpdateManyWithoutPatternsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPatternsInput, Prisma.ProjectUncheckedCreateWithoutPatternsInput> | Prisma.ProjectCreateWithoutPatternsInput[] | Prisma.ProjectUncheckedCreateWithoutPatternsInput[]
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPatternsInput | Prisma.ProjectCreateOrConnectWithoutPatternsInput[]
+  upsert?: Prisma.ProjectUpsertWithWhereUniqueWithoutPatternsInput | Prisma.ProjectUpsertWithWhereUniqueWithoutPatternsInput[]
   set?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   disconnect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   delete?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
   connect?: Prisma.ProjectWhereUniqueInput | Prisma.ProjectWhereUniqueInput[]
-  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutPatternInput | Prisma.ProjectUpdateWithWhereUniqueWithoutPatternInput[]
-  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutPatternInput | Prisma.ProjectUpdateManyWithWhereWithoutPatternInput[]
+  update?: Prisma.ProjectUpdateWithWhereUniqueWithoutPatternsInput | Prisma.ProjectUpdateWithWhereUniqueWithoutPatternsInput[]
+  updateMany?: Prisma.ProjectUpdateManyWithWhereWithoutPatternsInput | Prisma.ProjectUpdateManyWithWhereWithoutPatternsInput[]
   deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
 }
 
@@ -537,7 +537,7 @@ export type ProjectCreateWithoutUserInput = {
   size_made?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  pattern?: Prisma.PatternCreateNestedManyWithoutProjectInput
+  patterns?: Prisma.PatternCreateNestedManyWithoutProjectsInput
   counters?: Prisma.CounterCreateNestedManyWithoutProjectInput
 }
 
@@ -550,7 +550,7 @@ export type ProjectUncheckedCreateWithoutUserInput = {
   size_made?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  pattern?: Prisma.PatternUncheckedCreateNestedManyWithoutProjectInput
+  patterns?: Prisma.PatternUncheckedCreateNestedManyWithoutProjectsInput
   counters?: Prisma.CounterUncheckedCreateNestedManyWithoutProjectInput
 }
 
@@ -595,7 +595,7 @@ export type ProjectScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
 }
 
-export type ProjectCreateWithoutPatternInput = {
+export type ProjectCreateWithoutPatternsInput = {
   id?: string
   name?: string | null
   status?: $Enums.Status
@@ -608,7 +608,7 @@ export type ProjectCreateWithoutPatternInput = {
   counters?: Prisma.CounterCreateNestedManyWithoutProjectInput
 }
 
-export type ProjectUncheckedCreateWithoutPatternInput = {
+export type ProjectUncheckedCreateWithoutPatternsInput = {
   id?: string
   name?: string | null
   status?: $Enums.Status
@@ -621,25 +621,25 @@ export type ProjectUncheckedCreateWithoutPatternInput = {
   counters?: Prisma.CounterUncheckedCreateNestedManyWithoutProjectInput
 }
 
-export type ProjectCreateOrConnectWithoutPatternInput = {
+export type ProjectCreateOrConnectWithoutPatternsInput = {
   where: Prisma.ProjectWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProjectCreateWithoutPatternInput, Prisma.ProjectUncheckedCreateWithoutPatternInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutPatternsInput, Prisma.ProjectUncheckedCreateWithoutPatternsInput>
 }
 
-export type ProjectUpsertWithWhereUniqueWithoutPatternInput = {
+export type ProjectUpsertWithWhereUniqueWithoutPatternsInput = {
   where: Prisma.ProjectWhereUniqueInput
-  update: Prisma.XOR<Prisma.ProjectUpdateWithoutPatternInput, Prisma.ProjectUncheckedUpdateWithoutPatternInput>
-  create: Prisma.XOR<Prisma.ProjectCreateWithoutPatternInput, Prisma.ProjectUncheckedCreateWithoutPatternInput>
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutPatternsInput, Prisma.ProjectUncheckedUpdateWithoutPatternsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutPatternsInput, Prisma.ProjectUncheckedCreateWithoutPatternsInput>
 }
 
-export type ProjectUpdateWithWhereUniqueWithoutPatternInput = {
+export type ProjectUpdateWithWhereUniqueWithoutPatternsInput = {
   where: Prisma.ProjectWhereUniqueInput
-  data: Prisma.XOR<Prisma.ProjectUpdateWithoutPatternInput, Prisma.ProjectUncheckedUpdateWithoutPatternInput>
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutPatternsInput, Prisma.ProjectUncheckedUpdateWithoutPatternsInput>
 }
 
-export type ProjectUpdateManyWithWhereWithoutPatternInput = {
+export type ProjectUpdateManyWithWhereWithoutPatternsInput = {
   where: Prisma.ProjectScalarWhereInput
-  data: Prisma.XOR<Prisma.ProjectUpdateManyMutationInput, Prisma.ProjectUncheckedUpdateManyWithoutPatternInput>
+  data: Prisma.XOR<Prisma.ProjectUpdateManyMutationInput, Prisma.ProjectUncheckedUpdateManyWithoutPatternsInput>
 }
 
 export type ProjectCreateWithoutCountersInput = {
@@ -651,7 +651,7 @@ export type ProjectCreateWithoutCountersInput = {
   size_made?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  pattern?: Prisma.PatternCreateNestedManyWithoutProjectInput
+  patterns?: Prisma.PatternCreateNestedManyWithoutProjectsInput
   user: Prisma.UserCreateNestedOneWithoutProjectsInput
 }
 
@@ -665,7 +665,7 @@ export type ProjectUncheckedCreateWithoutCountersInput = {
   size_made?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  pattern?: Prisma.PatternUncheckedCreateNestedManyWithoutProjectInput
+  patterns?: Prisma.PatternUncheckedCreateNestedManyWithoutProjectsInput
 }
 
 export type ProjectCreateOrConnectWithoutCountersInput = {
@@ -693,7 +693,7 @@ export type ProjectUpdateWithoutCountersInput = {
   size_made?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pattern?: Prisma.PatternUpdateManyWithoutProjectNestedInput
+  patterns?: Prisma.PatternUpdateManyWithoutProjectsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutProjectsNestedInput
 }
 
@@ -707,7 +707,7 @@ export type ProjectUncheckedUpdateWithoutCountersInput = {
   size_made?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pattern?: Prisma.PatternUncheckedUpdateManyWithoutProjectNestedInput
+  patterns?: Prisma.PatternUncheckedUpdateManyWithoutProjectsNestedInput
 }
 
 export type ProjectCreateManyUserInput = {
@@ -730,7 +730,7 @@ export type ProjectUpdateWithoutUserInput = {
   size_made?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pattern?: Prisma.PatternUpdateManyWithoutProjectNestedInput
+  patterns?: Prisma.PatternUpdateManyWithoutProjectsNestedInput
   counters?: Prisma.CounterUpdateManyWithoutProjectNestedInput
 }
 
@@ -743,7 +743,7 @@ export type ProjectUncheckedUpdateWithoutUserInput = {
   size_made?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  pattern?: Prisma.PatternUncheckedUpdateManyWithoutProjectNestedInput
+  patterns?: Prisma.PatternUncheckedUpdateManyWithoutProjectsNestedInput
   counters?: Prisma.CounterUncheckedUpdateManyWithoutProjectNestedInput
 }
 
@@ -758,7 +758,7 @@ export type ProjectUncheckedUpdateManyWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ProjectUpdateWithoutPatternInput = {
+export type ProjectUpdateWithoutPatternsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -771,7 +771,7 @@ export type ProjectUpdateWithoutPatternInput = {
   counters?: Prisma.CounterUpdateManyWithoutProjectNestedInput
 }
 
-export type ProjectUncheckedUpdateWithoutPatternInput = {
+export type ProjectUncheckedUpdateWithoutPatternsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -784,7 +784,7 @@ export type ProjectUncheckedUpdateWithoutPatternInput = {
   counters?: Prisma.CounterUncheckedUpdateManyWithoutProjectNestedInput
 }
 
-export type ProjectUncheckedUpdateManyWithoutPatternInput = {
+export type ProjectUncheckedUpdateManyWithoutPatternsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -802,12 +802,12 @@ export type ProjectUncheckedUpdateManyWithoutPatternInput = {
  */
 
 export type ProjectCountOutputType = {
-  pattern: number
+  patterns: number
   counters: number
 }
 
 export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  pattern?: boolean | ProjectCountOutputTypeCountPatternArgs
+  patterns?: boolean | ProjectCountOutputTypeCountPatternsArgs
   counters?: boolean | ProjectCountOutputTypeCountCountersArgs
 }
 
@@ -824,7 +824,7 @@ export type ProjectCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
 /**
  * ProjectCountOutputType without action
  */
-export type ProjectCountOutputTypeCountPatternArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type ProjectCountOutputTypeCountPatternsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PatternWhereInput
 }
 
@@ -846,7 +846,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   size_made?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  pattern?: boolean | Prisma.Project$patternArgs<ExtArgs>
+  patterns?: boolean | Prisma.Project$patternsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   counters?: boolean | Prisma.Project$countersArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
@@ -892,7 +892,7 @@ export type ProjectSelectScalar = {
 
 export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "status" | "userId" | "yarn" | "needles" | "size_made" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  pattern?: boolean | Prisma.Project$patternArgs<ExtArgs>
+  patterns?: boolean | Prisma.Project$patternsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   counters?: boolean | Prisma.Project$countersArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
@@ -907,7 +907,7 @@ export type ProjectIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Project"
   objects: {
-    pattern: Prisma.$PatternPayload<ExtArgs>[]
+    patterns: Prisma.$PatternPayload<ExtArgs>[]
     user: Prisma.$UserPayload<ExtArgs>
     counters: Prisma.$CounterPayload<ExtArgs>[]
   }
@@ -1315,7 +1315,7 @@ readonly fields: ProjectFieldRefs;
  */
 export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  pattern<T extends Prisma.Project$patternArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$patternArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PatternPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  patterns<T extends Prisma.Project$patternsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$patternsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PatternPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   counters<T extends Prisma.Project$countersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$countersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CounterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1757,9 +1757,9 @@ export type ProjectDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Project.pattern
+ * Project.patterns
  */
-export type Project$patternArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Project$patternsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Pattern
    */

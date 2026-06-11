@@ -10,6 +10,7 @@ export const getUserFromDb = async (email: string, pw: string) => {
     });
     if (!user) return null;
 
+    if (!user.password) return null;
     const isPasswordValid = await bcrypt.compare(pw, user.password);
     if (!isPasswordValid) return null;
 

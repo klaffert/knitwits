@@ -29,7 +29,6 @@ export type PatternMinAggregateOutputType = {
   name: string | null
   ravelryId: string | null
   userId: string | null
-  password: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -39,7 +38,6 @@ export type PatternMaxAggregateOutputType = {
   name: string | null
   ravelryId: string | null
   userId: string | null
-  password: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -49,7 +47,6 @@ export type PatternCountAggregateOutputType = {
   name: number
   ravelryId: number
   userId: number
-  password: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -61,7 +58,6 @@ export type PatternMinAggregateInputType = {
   name?: true
   ravelryId?: true
   userId?: true
-  password?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -71,7 +67,6 @@ export type PatternMaxAggregateInputType = {
   name?: true
   ravelryId?: true
   userId?: true
-  password?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -81,7 +76,6 @@ export type PatternCountAggregateInputType = {
   name?: true
   ravelryId?: true
   userId?: true
-  password?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -164,7 +158,6 @@ export type PatternGroupByOutputType = {
   name: string | null
   ravelryId: string
   userId: string
-  password: string | null
   createdAt: Date
   updatedAt: Date
   _count: PatternCountAggregateOutputType | null
@@ -195,10 +188,9 @@ export type PatternWhereInput = {
   name?: Prisma.StringNullableFilter<"Pattern"> | string | null
   ravelryId?: Prisma.StringFilter<"Pattern"> | string
   userId?: Prisma.StringFilter<"Pattern"> | string
-  password?: Prisma.StringNullableFilter<"Pattern"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Pattern"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Pattern"> | Date | string
-  project?: Prisma.ProjectListRelationFilter
+  projects?: Prisma.ProjectListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
@@ -207,10 +199,9 @@ export type PatternOrderByWithRelationInput = {
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   ravelryId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  password?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  project?: Prisma.ProjectOrderByRelationAggregateInput
+  projects?: Prisma.ProjectOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -222,10 +213,9 @@ export type PatternWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringNullableFilter<"Pattern"> | string | null
   ravelryId?: Prisma.StringFilter<"Pattern"> | string
   userId?: Prisma.StringFilter<"Pattern"> | string
-  password?: Prisma.StringNullableFilter<"Pattern"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Pattern"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Pattern"> | Date | string
-  project?: Prisma.ProjectListRelationFilter
+  projects?: Prisma.ProjectListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id">
 
@@ -234,7 +224,6 @@ export type PatternOrderByWithAggregationInput = {
   name?: Prisma.SortOrderInput | Prisma.SortOrder
   ravelryId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  password?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PatternCountOrderByAggregateInput
@@ -250,7 +239,6 @@ export type PatternScalarWhereWithAggregatesInput = {
   name?: Prisma.StringNullableWithAggregatesFilter<"Pattern"> | string | null
   ravelryId?: Prisma.StringWithAggregatesFilter<"Pattern"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Pattern"> | string
-  password?: Prisma.StringNullableWithAggregatesFilter<"Pattern"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Pattern"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Pattern"> | Date | string
 }
@@ -259,10 +247,9 @@ export type PatternCreateInput = {
   id?: string
   name?: string | null
   ravelryId: string
-  password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  project?: Prisma.ProjectCreateNestedManyWithoutPatternInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutPatternsInput
   user: Prisma.UserCreateNestedOneWithoutPatternInput
 }
 
@@ -271,20 +258,18 @@ export type PatternUncheckedCreateInput = {
   name?: string | null
   ravelryId: string
   userId: string
-  password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  project?: Prisma.ProjectUncheckedCreateNestedManyWithoutPatternInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutPatternsInput
 }
 
 export type PatternUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ravelryId?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  project?: Prisma.ProjectUpdateManyWithoutPatternNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutPatternsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutPatternNestedInput
 }
 
@@ -293,10 +278,9 @@ export type PatternUncheckedUpdateInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ravelryId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  project?: Prisma.ProjectUncheckedUpdateManyWithoutPatternNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutPatternsNestedInput
 }
 
 export type PatternCreateManyInput = {
@@ -304,7 +288,6 @@ export type PatternCreateManyInput = {
   name?: string | null
   ravelryId: string
   userId: string
-  password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -313,7 +296,6 @@ export type PatternUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ravelryId?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -323,7 +305,6 @@ export type PatternUncheckedUpdateManyInput = {
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ravelryId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -343,7 +324,6 @@ export type PatternCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   ravelryId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -353,7 +333,6 @@ export type PatternMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   ravelryId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -363,7 +342,6 @@ export type PatternMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   ravelryId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -410,41 +388,41 @@ export type PatternUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.PatternScalarWhereInput | Prisma.PatternScalarWhereInput[]
 }
 
-export type PatternCreateNestedManyWithoutProjectInput = {
-  create?: Prisma.XOR<Prisma.PatternCreateWithoutProjectInput, Prisma.PatternUncheckedCreateWithoutProjectInput> | Prisma.PatternCreateWithoutProjectInput[] | Prisma.PatternUncheckedCreateWithoutProjectInput[]
-  connectOrCreate?: Prisma.PatternCreateOrConnectWithoutProjectInput | Prisma.PatternCreateOrConnectWithoutProjectInput[]
+export type PatternCreateNestedManyWithoutProjectsInput = {
+  create?: Prisma.XOR<Prisma.PatternCreateWithoutProjectsInput, Prisma.PatternUncheckedCreateWithoutProjectsInput> | Prisma.PatternCreateWithoutProjectsInput[] | Prisma.PatternUncheckedCreateWithoutProjectsInput[]
+  connectOrCreate?: Prisma.PatternCreateOrConnectWithoutProjectsInput | Prisma.PatternCreateOrConnectWithoutProjectsInput[]
   connect?: Prisma.PatternWhereUniqueInput | Prisma.PatternWhereUniqueInput[]
 }
 
-export type PatternUncheckedCreateNestedManyWithoutProjectInput = {
-  create?: Prisma.XOR<Prisma.PatternCreateWithoutProjectInput, Prisma.PatternUncheckedCreateWithoutProjectInput> | Prisma.PatternCreateWithoutProjectInput[] | Prisma.PatternUncheckedCreateWithoutProjectInput[]
-  connectOrCreate?: Prisma.PatternCreateOrConnectWithoutProjectInput | Prisma.PatternCreateOrConnectWithoutProjectInput[]
+export type PatternUncheckedCreateNestedManyWithoutProjectsInput = {
+  create?: Prisma.XOR<Prisma.PatternCreateWithoutProjectsInput, Prisma.PatternUncheckedCreateWithoutProjectsInput> | Prisma.PatternCreateWithoutProjectsInput[] | Prisma.PatternUncheckedCreateWithoutProjectsInput[]
+  connectOrCreate?: Prisma.PatternCreateOrConnectWithoutProjectsInput | Prisma.PatternCreateOrConnectWithoutProjectsInput[]
   connect?: Prisma.PatternWhereUniqueInput | Prisma.PatternWhereUniqueInput[]
 }
 
-export type PatternUpdateManyWithoutProjectNestedInput = {
-  create?: Prisma.XOR<Prisma.PatternCreateWithoutProjectInput, Prisma.PatternUncheckedCreateWithoutProjectInput> | Prisma.PatternCreateWithoutProjectInput[] | Prisma.PatternUncheckedCreateWithoutProjectInput[]
-  connectOrCreate?: Prisma.PatternCreateOrConnectWithoutProjectInput | Prisma.PatternCreateOrConnectWithoutProjectInput[]
-  upsert?: Prisma.PatternUpsertWithWhereUniqueWithoutProjectInput | Prisma.PatternUpsertWithWhereUniqueWithoutProjectInput[]
+export type PatternUpdateManyWithoutProjectsNestedInput = {
+  create?: Prisma.XOR<Prisma.PatternCreateWithoutProjectsInput, Prisma.PatternUncheckedCreateWithoutProjectsInput> | Prisma.PatternCreateWithoutProjectsInput[] | Prisma.PatternUncheckedCreateWithoutProjectsInput[]
+  connectOrCreate?: Prisma.PatternCreateOrConnectWithoutProjectsInput | Prisma.PatternCreateOrConnectWithoutProjectsInput[]
+  upsert?: Prisma.PatternUpsertWithWhereUniqueWithoutProjectsInput | Prisma.PatternUpsertWithWhereUniqueWithoutProjectsInput[]
   set?: Prisma.PatternWhereUniqueInput | Prisma.PatternWhereUniqueInput[]
   disconnect?: Prisma.PatternWhereUniqueInput | Prisma.PatternWhereUniqueInput[]
   delete?: Prisma.PatternWhereUniqueInput | Prisma.PatternWhereUniqueInput[]
   connect?: Prisma.PatternWhereUniqueInput | Prisma.PatternWhereUniqueInput[]
-  update?: Prisma.PatternUpdateWithWhereUniqueWithoutProjectInput | Prisma.PatternUpdateWithWhereUniqueWithoutProjectInput[]
-  updateMany?: Prisma.PatternUpdateManyWithWhereWithoutProjectInput | Prisma.PatternUpdateManyWithWhereWithoutProjectInput[]
+  update?: Prisma.PatternUpdateWithWhereUniqueWithoutProjectsInput | Prisma.PatternUpdateWithWhereUniqueWithoutProjectsInput[]
+  updateMany?: Prisma.PatternUpdateManyWithWhereWithoutProjectsInput | Prisma.PatternUpdateManyWithWhereWithoutProjectsInput[]
   deleteMany?: Prisma.PatternScalarWhereInput | Prisma.PatternScalarWhereInput[]
 }
 
-export type PatternUncheckedUpdateManyWithoutProjectNestedInput = {
-  create?: Prisma.XOR<Prisma.PatternCreateWithoutProjectInput, Prisma.PatternUncheckedCreateWithoutProjectInput> | Prisma.PatternCreateWithoutProjectInput[] | Prisma.PatternUncheckedCreateWithoutProjectInput[]
-  connectOrCreate?: Prisma.PatternCreateOrConnectWithoutProjectInput | Prisma.PatternCreateOrConnectWithoutProjectInput[]
-  upsert?: Prisma.PatternUpsertWithWhereUniqueWithoutProjectInput | Prisma.PatternUpsertWithWhereUniqueWithoutProjectInput[]
+export type PatternUncheckedUpdateManyWithoutProjectsNestedInput = {
+  create?: Prisma.XOR<Prisma.PatternCreateWithoutProjectsInput, Prisma.PatternUncheckedCreateWithoutProjectsInput> | Prisma.PatternCreateWithoutProjectsInput[] | Prisma.PatternUncheckedCreateWithoutProjectsInput[]
+  connectOrCreate?: Prisma.PatternCreateOrConnectWithoutProjectsInput | Prisma.PatternCreateOrConnectWithoutProjectsInput[]
+  upsert?: Prisma.PatternUpsertWithWhereUniqueWithoutProjectsInput | Prisma.PatternUpsertWithWhereUniqueWithoutProjectsInput[]
   set?: Prisma.PatternWhereUniqueInput | Prisma.PatternWhereUniqueInput[]
   disconnect?: Prisma.PatternWhereUniqueInput | Prisma.PatternWhereUniqueInput[]
   delete?: Prisma.PatternWhereUniqueInput | Prisma.PatternWhereUniqueInput[]
   connect?: Prisma.PatternWhereUniqueInput | Prisma.PatternWhereUniqueInput[]
-  update?: Prisma.PatternUpdateWithWhereUniqueWithoutProjectInput | Prisma.PatternUpdateWithWhereUniqueWithoutProjectInput[]
-  updateMany?: Prisma.PatternUpdateManyWithWhereWithoutProjectInput | Prisma.PatternUpdateManyWithWhereWithoutProjectInput[]
+  update?: Prisma.PatternUpdateWithWhereUniqueWithoutProjectsInput | Prisma.PatternUpdateWithWhereUniqueWithoutProjectsInput[]
+  updateMany?: Prisma.PatternUpdateManyWithWhereWithoutProjectsInput | Prisma.PatternUpdateManyWithWhereWithoutProjectsInput[]
   deleteMany?: Prisma.PatternScalarWhereInput | Prisma.PatternScalarWhereInput[]
 }
 
@@ -452,20 +430,18 @@ export type PatternCreateWithoutUserInput = {
   id?: string
   name?: string | null
   ravelryId: string
-  password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  project?: Prisma.ProjectCreateNestedManyWithoutPatternInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutPatternsInput
 }
 
 export type PatternUncheckedCreateWithoutUserInput = {
   id?: string
   name?: string | null
   ravelryId: string
-  password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  project?: Prisma.ProjectUncheckedCreateNestedManyWithoutPatternInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutPatternsInput
 }
 
 export type PatternCreateOrConnectWithoutUserInput = {
@@ -502,57 +478,53 @@ export type PatternScalarWhereInput = {
   name?: Prisma.StringNullableFilter<"Pattern"> | string | null
   ravelryId?: Prisma.StringFilter<"Pattern"> | string
   userId?: Prisma.StringFilter<"Pattern"> | string
-  password?: Prisma.StringNullableFilter<"Pattern"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Pattern"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Pattern"> | Date | string
 }
 
-export type PatternCreateWithoutProjectInput = {
+export type PatternCreateWithoutProjectsInput = {
   id?: string
   name?: string | null
   ravelryId: string
-  password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPatternInput
 }
 
-export type PatternUncheckedCreateWithoutProjectInput = {
+export type PatternUncheckedCreateWithoutProjectsInput = {
   id?: string
   name?: string | null
   ravelryId: string
   userId: string
-  password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type PatternCreateOrConnectWithoutProjectInput = {
+export type PatternCreateOrConnectWithoutProjectsInput = {
   where: Prisma.PatternWhereUniqueInput
-  create: Prisma.XOR<Prisma.PatternCreateWithoutProjectInput, Prisma.PatternUncheckedCreateWithoutProjectInput>
+  create: Prisma.XOR<Prisma.PatternCreateWithoutProjectsInput, Prisma.PatternUncheckedCreateWithoutProjectsInput>
 }
 
-export type PatternUpsertWithWhereUniqueWithoutProjectInput = {
+export type PatternUpsertWithWhereUniqueWithoutProjectsInput = {
   where: Prisma.PatternWhereUniqueInput
-  update: Prisma.XOR<Prisma.PatternUpdateWithoutProjectInput, Prisma.PatternUncheckedUpdateWithoutProjectInput>
-  create: Prisma.XOR<Prisma.PatternCreateWithoutProjectInput, Prisma.PatternUncheckedCreateWithoutProjectInput>
+  update: Prisma.XOR<Prisma.PatternUpdateWithoutProjectsInput, Prisma.PatternUncheckedUpdateWithoutProjectsInput>
+  create: Prisma.XOR<Prisma.PatternCreateWithoutProjectsInput, Prisma.PatternUncheckedCreateWithoutProjectsInput>
 }
 
-export type PatternUpdateWithWhereUniqueWithoutProjectInput = {
+export type PatternUpdateWithWhereUniqueWithoutProjectsInput = {
   where: Prisma.PatternWhereUniqueInput
-  data: Prisma.XOR<Prisma.PatternUpdateWithoutProjectInput, Prisma.PatternUncheckedUpdateWithoutProjectInput>
+  data: Prisma.XOR<Prisma.PatternUpdateWithoutProjectsInput, Prisma.PatternUncheckedUpdateWithoutProjectsInput>
 }
 
-export type PatternUpdateManyWithWhereWithoutProjectInput = {
+export type PatternUpdateManyWithWhereWithoutProjectsInput = {
   where: Prisma.PatternScalarWhereInput
-  data: Prisma.XOR<Prisma.PatternUpdateManyMutationInput, Prisma.PatternUncheckedUpdateManyWithoutProjectInput>
+  data: Prisma.XOR<Prisma.PatternUpdateManyMutationInput, Prisma.PatternUncheckedUpdateManyWithoutProjectsInput>
 }
 
 export type PatternCreateManyUserInput = {
   id?: string
   name?: string | null
   ravelryId: string
-  password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -561,57 +533,51 @@ export type PatternUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ravelryId?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  project?: Prisma.ProjectUpdateManyWithoutPatternNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutPatternsNestedInput
 }
 
 export type PatternUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ravelryId?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  project?: Prisma.ProjectUncheckedUpdateManyWithoutPatternNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutPatternsNestedInput
 }
 
 export type PatternUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ravelryId?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type PatternUpdateWithoutProjectInput = {
+export type PatternUpdateWithoutProjectsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ravelryId?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPatternNestedInput
 }
 
-export type PatternUncheckedUpdateWithoutProjectInput = {
+export type PatternUncheckedUpdateWithoutProjectsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ravelryId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type PatternUncheckedUpdateManyWithoutProjectInput = {
+export type PatternUncheckedUpdateManyWithoutProjectsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ravelryId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -622,11 +588,11 @@ export type PatternUncheckedUpdateManyWithoutProjectInput = {
  */
 
 export type PatternCountOutputType = {
-  project: number
+  projects: number
 }
 
 export type PatternCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  project?: boolean | PatternCountOutputTypeCountProjectArgs
+  projects?: boolean | PatternCountOutputTypeCountProjectsArgs
 }
 
 /**
@@ -642,7 +608,7 @@ export type PatternCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
 /**
  * PatternCountOutputType without action
  */
-export type PatternCountOutputTypeCountProjectArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type PatternCountOutputTypeCountProjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ProjectWhereInput
 }
 
@@ -652,10 +618,9 @@ export type PatternSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name?: boolean
   ravelryId?: boolean
   userId?: boolean
-  password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  project?: boolean | Prisma.Pattern$projectArgs<ExtArgs>
+  projects?: boolean | Prisma.Pattern$projectsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.PatternCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pattern"]>
@@ -665,7 +630,6 @@ export type PatternSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   ravelryId?: boolean
   userId?: boolean
-  password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -676,7 +640,6 @@ export type PatternSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   ravelryId?: boolean
   userId?: boolean
-  password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -687,14 +650,13 @@ export type PatternSelectScalar = {
   name?: boolean
   ravelryId?: boolean
   userId?: boolean
-  password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PatternOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "ravelryId" | "userId" | "password" | "createdAt" | "updatedAt", ExtArgs["result"]["pattern"]>
+export type PatternOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "ravelryId" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["pattern"]>
 export type PatternInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  project?: boolean | Prisma.Pattern$projectArgs<ExtArgs>
+  projects?: boolean | Prisma.Pattern$projectsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.PatternCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -708,7 +670,7 @@ export type PatternIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $PatternPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Pattern"
   objects: {
-    project: Prisma.$ProjectPayload<ExtArgs>[]
+    projects: Prisma.$ProjectPayload<ExtArgs>[]
     user: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -716,7 +678,6 @@ export type $PatternPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     name: string | null
     ravelryId: string
     userId: string
-    password: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["pattern"]>
@@ -1113,7 +1074,7 @@ readonly fields: PatternFieldRefs;
  */
 export interface Prisma__PatternClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  project<T extends Prisma.Pattern$projectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pattern$projectArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  projects<T extends Prisma.Pattern$projectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Pattern$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1148,7 +1109,6 @@ export interface PatternFieldRefs {
   readonly name: Prisma.FieldRef<"Pattern", 'String'>
   readonly ravelryId: Prisma.FieldRef<"Pattern", 'String'>
   readonly userId: Prisma.FieldRef<"Pattern", 'String'>
-  readonly password: Prisma.FieldRef<"Pattern", 'String'>
   readonly createdAt: Prisma.FieldRef<"Pattern", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Pattern", 'DateTime'>
 }
@@ -1552,9 +1512,9 @@ export type PatternDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Pattern.project
+ * Pattern.projects
  */
-export type Pattern$projectArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Pattern$projectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Project
    */

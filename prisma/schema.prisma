@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime? @map("email_verified")
+  image         String?
+  password      String?
+  pattern       Pattern[]
+  projects      Project[]
+  counters      Counter[]
+
+  @@map("users")
+}
+
+model Project {
+  id        String    @id @default(cuid())
+  name      String?
+  patterns  Pattern[]
+  status    Status    @default(IN_PROGRESS)
+  user      User      @relation(fields: [userId], references: [id])
+  userId    String
+  yarn      String?
+  needles   String?
+  size_made String?
+  counters  Counter[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@map("projects")
+}
+
+model Pattern {
+  id        String    @id @default(cuid())
+  name      String?
+  ravelryId String
+  projects  Project[]
+  user      User      @relation(fields: [userId], references: [id])
+  userId    String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@map("patterns")
+}
+
+model Counter {
+  id        String   @id @default(cuid())
+  count     Int      @default(0)
+  project   Project? @relation(fields: [projectId], references: [id])
+  projectId String?
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("counters")
+}
+
+enum Status {
+  COMPLETED
+  IN_PROGRESS
+  FROGGED
+  HIBERNATING
+}
